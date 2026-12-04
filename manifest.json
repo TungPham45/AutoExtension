@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Haravan Fast Checkout",
+  "version": "1.0",
+  "description": "Monitor sản phẩm mới & tự động thanh toán cho Haravan",
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": [
+    "*://*.mixigaming.com/*",
+    "*://*.mixishop.vn/*",
+    "https://provinces.open-api.vn/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.mixigaming.com/*",
+        "*://*.mixishop.vn/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "block_heavy_assets",
+        "enabled": false,
+        "path": "rules.json"
+      }
+    ]
+  }
+}

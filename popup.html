@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 320px; font-family: system-ui, sans-serif; padding: 12px; font-size: 13px; }
+    h3 { margin: 0; font-size: 15px; }
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; margin-bottom: 10px; border-radius: 6px;
+      background: #f3f4f6; border: 1px solid #e5e7eb;
+    }
+    .header.active { background: #ecfdf5; border-color: #10b981; }
+    .switch-wrap { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; font-size: 12px; }
+    .switch { position: relative; display: inline-block; width: 38px; height: 20px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; background: #9ca3af; border-radius: 20px; transition: 0.2s;
+    }
+    .slider:before {
+      content: ""; position: absolute; height: 14px; width: 14px; left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: #10b981; }
+    .switch input:checked + .slider:before { transform: translateX(18px); }
+    #toggleLabel { color: #6b7280; }
+    .header.active #toggleLabel { color: #047857; }
+    label { display: block; margin-top: 8px; font-weight: 600; }
+    input[type="text"], input[type="number"], select {
+      width: 100%; box-sizing: border-box; padding: 6px; margin-top: 2px; border: 1px solid #ccc; border-radius: 4px; background: #fff;
+    }
+    .row { display: flex; gap: 6px; }
+    .row > div { flex: 1; }
+    .checkbox-row { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+    button {
+      width: 100%; margin-top: 12px; padding: 8px; border: none; border-radius: 4px;
+      background: #007bff; color: #fff; font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: #0056b3; }
+    #status { margin-top: 8px; font-size: 12px; color: green; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="header" id="headerBar">
+    <h3>Haravan Auto Checkout</h3>
+    <label class="switch-wrap" style="margin:0;">
+      <span id="toggleLabel">TẮT</span>
+      <span class="switch">
+        <input type="checkbox" id="enabled">
+        <span class="slider"></span>
+      </span>
+    </label>
+  </div>
+
+  <label>Variant ID (để trống nếu quét theo từ khóa):</label>
+  <input type="text" id="variantId" placeholder="VD: 1149149486">
+
+  <label>Từ khóa sản phẩm (cách nhau dấu phẩy):</label>
+  <input type="text" id="keywords" placeholder="VD: móc, vịt">
+
+  <div class="row">
+    <div>
+      <label>Phân loại (size/màu):</label>
+      <input type="text" id="targetOption" placeholder="VD: ss2">
+    </div>
+    <div>
+      <label>Số lượng:</label>
+      <input type="number" id="quantity" value="1" min="1">
+    </div>
+  </div>
+
+  <hr style="margin: 12px 0; border: 0; border-top: 1px solid #eee;">
+
+  <label>Họ tên:</label>
+  <input type="text" id="fullName" placeholder="Nguyen Van A">
+
+  <div class="row">
+    <div>
+      <label>Email:</label>
+      <input type="text" id="email" placeholder="a@gmail.com">
+    </div>
+    <div>
+      <label>SĐT:</label>
+      <input type="text" id="phone" placeholder="0912345678">
+    </div>
+  </div>
+
+  <label>Địa chỉ chi tiết:</label>
+  <input type="text" id="address" placeholder="Số 10, đường ABC">
+
+  <label>Tỉnh / Thành phố:</label>
+  <select id="provinceSelect">
+    <option value="">-- Đang tải Tỉnh/Thành --</option>
+  </select>
+
+  <div class="row">
+    <div>
+      <label>Quận / Huyện:</label>
+      <select id="districtSelect" disabled>
+        <option value="">-- Chọn Quận/Huyện --</option>
+      </select>
+    </div>
+    <div>
+      <label>Phường / Xã:</label>
+      <select id="wardSelect" disabled>
+        <option value="">-- Chọn Phường/Xã --</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>Ngày check đơn:</label>
+      <input type="text" id="checkDate" placeholder="Trống = hôm nay">
+    </div>
+    <div>
+      <label>Giờ check đơn:</label>
+      <select id="checkTime">
+        <option value="">Không chọn</option>
+        <option value="08h00 - 12h00">08h00 - 12h00</option>
+        <option value="12h00 - 18h00">12h00 - 18h00</option>
+        <option value="18h00 - 0h00">18h00 - 0h00</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>Ngưỡng COD (đ):</label>
+      <input type="number" id="codLimit" value="400000">
+    </div>
+    <div>
+      <label>Delay quét (ms):</label>
+      <input type="number" id="pollDelay" value="500">
+    </div>
+  </div>
+
+  <div class="checkbox-row">
+    <input type="checkbox" id="blockAssets" checked>
+    <label for="blockAssets" style="margin:0;">Chặn ảnh & tracking để load nhanh (khi bật tool)</label>
+  </div>
+
+  <div class="checkbox-row">
+    <input type="checkbox" id="autoSubmit">
+    <label for="autoSubmit" style="margin:0;">Tự động bấm "Hoàn tất đơn hàng"</label>
+  </div>
+
+  <button id="saveBtn">Lưu cấu hình</button>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
